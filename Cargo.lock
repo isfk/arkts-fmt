@@ -97,9 +97,9 @@ dependencies = [
 
 [[package]]
 name = "tree-sitter-arkts"
-version = "0.2.0"
+version = "0.3.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a57ea8f49745a1c7687ed0625540aa0b189977ece05954b266d5869214b904cb"
+checksum = "a3f34bb5f7037c2e13d4d2e42d6828f3cc0899666e77d4c6a0594348900fd629"
 dependencies = [
  "cc",
  "tree-sitter-language",

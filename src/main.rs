@@ -617,6 +617,10 @@ mod tests {
 
     fixture_test!(formats_jsdoc_alignment, "jsdoc-alignment");
     fixture_test!(formats_arkui_modifier_chain, "arkui-modifier-chain");
+    fixture_test!(
+        formats_arkui_children_modifier_chain,
+        "arkui-children-modifier-chain"
+    );
     fixture_test!(formats_arkui_callback_closure, "arkui-callback-closure");
     fixture_test!(
         formats_nested_if_in_gesture_callback,
