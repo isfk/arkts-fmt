@@ -276,6 +276,37 @@ fn walk(node: Node, current_level: usize, line_levels: &mut [Option<usize>]) {
         return;
     }
 
+    if node_type == "switch_body" {
+        fill_unset_levels(line_levels, start_line + 1, end_line, current_level + 1);
+
+        let node_children = children(node);
+        for (index, child) in node_children.iter().copied().enumerate() {
+            if is_standalone_closer(&node_children, index) {
+                set_level(line_levels, child.start_position().row, current_level);
+                walk(child, current_level, line_levels);
+            } else if matches!(child.kind(), "{" | "}") || child.start_position().row == start_line
+            {
+                walk(child, current_level, line_levels);
+            } else {
+                walk(child, current_level + 1, line_levels);
+            }
+        }
+        return;
+    }
+
+    if matches!(node_type, "switch_case" | "switch_default") {
+        fill_unset_levels(line_levels, start_line + 1, end_line + 1, current_level + 1);
+
+        for child in children(node) {
+            if child.start_position().row == start_line {
+                walk(child, current_level, line_levels);
+            } else {
+                walk(child, current_level + 1, line_levels);
+            }
+        }
+        return;
+    }
+
     if node_type == "arkui_children" {
         fill_unset_levels(line_levels, start_line + 1, end_line, current_level + 1);
 
@@ -635,4 +666,5 @@ mod tests {
         "component-object-argument"
     );
     fixture_test!(formats_nested_gesture_groups, "nested-gesture-groups");
+    fixture_test!(formats_switch_indentation, "switch-indent");
 }

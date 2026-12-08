@@ -70,6 +70,7 @@ cargo test --locked
 
 ## 已知局限
 
+- 已修复 switch 分支缩进
 - 不根据最大行宽自动换行
 - 不重排 import、对象属性或其他代码结构
 
